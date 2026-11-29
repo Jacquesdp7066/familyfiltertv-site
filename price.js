@@ -1,5 +1,5 @@
 // Shows Google Play's listed price for the visitor's country. The static page already
-// reads US$14.99, so if anything here fails the page stays correct.
+// reads US$14.99, so if anything here fails the page stays correct (the homepage hero line too).
 // Prices come only from data/prices.json (exported from the Play Developer API); nothing is converted.
 (function () {
   "use strict";
@@ -55,7 +55,10 @@
   var launchPrice = document.getElementById("price-launch-price");
   var launchNext = document.getElementById("price-launch-next");
   var launchEnd = document.getElementById("price-launch-end");
-  if (!box || !input || !annual || !devices || !window.fetch || !window.Intl) return;
+  // The homepage hero shows one server-rendered price line (#109); this only swaps the number.
+  var heroAmt = document.getElementById("hero-price-amount");
+  var pricePage = !!(box && input && annual && devices);
+  if ((!pricePage && !heroAmt) || !window.fetch || !window.Intl) return;
   var launchReady = !!(launchBox && launchPct && launchSeats && launchPrice && launchNext && launchEnd);
 
   var names;
@@ -163,6 +166,12 @@
     .then(function (data) {
       var regions = data && data.regions;
       if (!regions || !regions.US) return;
+
+      if (heroAmt) {
+        var hc = guess(regions), hp = regions[hc].annual;
+        heroAmt.textContent = hp.currency === "USD" ? "US$" + hp.amount.toFixed(2) : money(hp, hc);
+      }
+      if (!pricePage) return;
 
       var entries = Object.keys(regions).map(function (code) {
         return { code: code, name: countryName(code) };
