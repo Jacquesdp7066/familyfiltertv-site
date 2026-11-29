@@ -242,7 +242,10 @@
         <a class="btn-quiet" href="#video">Watch How It Works</a>
       </div>
       <!-- PRICE: confirm live Play price before deploy (#109). Default is the US price; price.js swaps in the visitor's country from data/prices.json (generated 17 Sep). -->
-      <p class="price-line" data-price-confirm="pending">14 days free, then <span id="hero-price-amount">US$14.99</span> a year, cancel any time in Google Play.</p>
+      <!-- Launch offer (#109): 50% off the first year until 31 Dec 2026 21:59 UTC (INTRO offer confirmed on the paywall, FamilyFilterTV#811). price.js hides the data-launch-only lines after the deadline or if launchLadderState says closed, and shows the plain data-launch-off line instead. Defaults here are the US prices. -->
+      <p class="price-line" data-price-confirm="pending" data-launch-only>14 days free, then <span data-hero-first>US$7.50</span> for your first year (<span data-hero-full>US$14.99</span> a year after that). Cancel any time in Google Play.</p>
+      <p class="price-line" data-launch-off hidden>14 days free, then <span data-hero-full>US$14.99</span> a year, cancel any time in Google Play.</p>
+      <p class="deadline-line" data-launch-only>50% off your first year until 31 December.</p>
       <p class="cta-note">Sign in with Google in one tap. Google Play asks for a card at the start of the free days. No Play Store on your TV?
       <a href="download.html">Install it directly</a>. Or <a href="setup.html#quick-start">set up in 5 minutes</a>. New to this? Read <a href="mute-swearing-android-tv-google-tv.html">how to mute swearing on Google TV and Android TV</a>.</p>
     </div>
