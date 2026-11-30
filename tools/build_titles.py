@@ -830,8 +830,12 @@ def severity_phrase(t):
 def seo_style(t):
     """"question" (default): the page answers "does X have bad words". "guide": it answers
     "X language guide". Set "seoStyle": "guide" on a title in titles/data.json for a film whose
-    Search Console queries say "language guide" (refreshes leave the field alone)."""
-    return "guide" if t.get("seoStyle") == "guide" else "question"
+    Search Console queries say "language guide", or "count" where they ask "how many swear words" /
+    "how many f words" (refreshes leave the field alone). "count" needs a non-zero total."""
+    style = t.get("seoStyle")
+    if style == "count" and t.get("totalFlagged"):
+        return "count"
+    return "guide" if style == "guide" else "question"
 
 
 def seo_title(t):
@@ -839,7 +843,10 @@ def seo_title(t):
     for a title set to that style) plus the real count. Longest form that fits TITLE_LIMIT."""
     name, year, total = t["title"], t["year"], t["totalFlagged"]
     count = ("mild language only" if mild_only(t) else f"muted {plural(muted_count(t), 'time')}") if total else "no swearing"
-    if seo_style(t) == "guide":
+    if seo_style(t) == "count":
+        q = f"How many swear words are in {name} ({year})?"
+        candidates = (f"{q} {total} counted", q)
+    elif seo_style(t) == "guide":
         base = f"{name} ({year}) language guide"
         candidates = (f"{base}: {count}", base)
     else:
@@ -849,6 +856,8 @@ def seo_title(t):
 
 
 def seo_h1(t):
+    if seo_style(t) == "count":
+        return f"How many swear words are in {t['title']} ({t['year']})?"
     if seo_style(t) == "guide":
         return f"{t['title']} ({t['year']}) language guide: swearing and profanity"
     return f"Does {t['title']} ({t['year']}) have bad words?"
@@ -959,6 +968,14 @@ def seo_description(t):
     strong = t["counts"].get("strong_profanity", 0)
     sev = severity_phrase(t)
     guide = seo_style(t) == "guide"
+    if seo_style(t) == "count":
+        fwords = fword_count(t)
+        parts = f"{name} ({year}): {plural(total, 'swear word')} counted."
+        if fwords is not None:
+            parts += f" F-word: {fwords}."
+        parts += f" The Family setting mutes it {plural(muted_count(t), 'time')}."
+        tails = (f" Strong profanity: {strong}.", "")
+        return next((parts + x for x in tails if len(parts + x) <= DESCRIPTION_LIMIT), parts)
     leads = ()
     if total:
         who = "it" if total == 1 else "them"

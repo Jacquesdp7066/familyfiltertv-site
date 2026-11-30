@@ -356,6 +356,17 @@ def jsonld_blocks(page):
 
 
 class SearchTitle(unittest.TestCase):
+    def test_count_style_asks_how_many_and_gives_the_total_and_f_words(self):
+        t = dict(ZERO, title="Whiplash", year=2014, seoStyle="count", totalFlagged=137, cueCount=1023,
+                 counts={"strong_profanity": 105, "mild_profanity": 32}, profiles={"mild": 94, "family": 111, "strict": 115},
+                 terms={"strong_profanity": {"fuck": 34, "fucking": 46}, "mild_profanity": {"ass": 32}})
+        self.assertEqual(bt.seo_title(t), "How many swear words are in Whiplash (2014)? 137 counted")
+        self.assertEqual(bt.seo_h1(t), "How many swear words are in Whiplash (2014)?")
+        d = bt.seo_description(t)
+        self.assertLessEqual(len(d), bt.DESCRIPTION_LIMIT)
+        for part in ("137", "F-word: 80", "profanity"):
+            self.assertIn(part, d)
+
     def test_the_title_asks_the_question_parents_type_with_the_real_count(self):
         t = dict(FULL, title="Moana", year=2016)
         self.assertEqual(bt.seo_title(t), "Does Moana (2016) have bad words? Muted 5 times")
