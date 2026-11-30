@@ -4517,6 +4517,7 @@
       "year": 2014,
       "type": "movie",
       "slug": "whiplash-2014",
+      "seoStyle": "count",
       "genres": [
         "Drama",
         "Music"
