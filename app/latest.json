@@ -1,9 +1,9 @@
 {
-  "versionCode": 33,
-  "versionName": "1.0.1",
+  "versionCode": 51,
+  "versionName": "1.1.17",
   "apkUrl": "https://familyfiltertv.com/app/FamilyFilterTV-direct.apk",
-  "sha256": "bc1bcde5a37b1748694bc30722830383b7ec23f972a96b4646e5a688baa8c129",
+  "sha256": "2b8efc7a965faa54645b6e6062ef0e433572236b8a5733830d320248b6184d36",
   "minSupportedVersionCode": 0,
-  "notes": "Family Filter TV 1.0.1.",
-  "publishedAt": "2026-10-21T14:23:27Z"
+  "notes": "Family Filter TV 1.1.17.",
+  "publishedAt": "2026-11-22T09:16:01Z"
 }
