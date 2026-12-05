@@ -1,5 +1,5 @@
 // Shows Google Play's listed price for the visitor's country. The static page already
-// reads US$14.99, so if anything here fails the page stays correct.
+// reads US$14.99, so if anything here fails the page stays correct (the homepage hero line too).
 // Prices come only from data/prices.json (exported from the Play Developer API); nothing is converted.
 (function () {
   "use strict";
@@ -55,7 +55,23 @@
   var launchPrice = document.getElementById("price-launch-price");
   var launchNext = document.getElementById("price-launch-next");
   var launchEnd = document.getElementById("price-launch-end");
-  if (!box || !input || !annual || !devices || !window.fetch || !window.Intl) return;
+  // The homepage hero shows a server-rendered price line (#109); this swaps the numbers and,
+  // once the launch offer is over, swaps the launch lines for the plain one.
+  var heroFull = document.querySelectorAll("[data-hero-full]");
+  var heroFirst = document.querySelectorAll("[data-hero-first]");
+  var heroAmt = heroFull.length ? heroFull : null;
+  var launchOnly = document.querySelectorAll("[data-launch-only]");
+  var launchOff = document.querySelectorAll("[data-launch-off]");
+  var LAUNCH_END = "2026-12-31T21:59:00Z";
+  function setLaunch(on) {
+    for (var i = 0; i < launchOnly.length; i++) launchOnly[i].hidden = !on;
+    for (var j = 0; j < launchOff.length; j++) launchOff[j].hidden = on;
+  }
+  // Date check first and independent of everything else: no JS means the page still says
+  // what is true before 31 Dec, and this makes it fall back to the plain line after.
+  if (launchOnly.length && Date.now() >= new Date(LAUNCH_END).getTime()) setLaunch(false);
+  var pricePage = !!(box && input && annual && devices);
+  if ((!pricePage && !heroAmt) || !window.fetch || !window.Intl) return;
   var launchReady = !!(launchBox && launchPct && launchSeats && launchPrice && launchNext && launchEnd);
 
   var names;
@@ -163,6 +179,26 @@
     .then(function (data) {
       var regions = data && data.regions;
       if (!regions || !regions.US) return;
+
+      if (heroAmt) {
+        var hc = guess(regions), hp = regions[hc].annual;
+        var heroText = function (price) { return price.currency === "USD" ? "US$" + price.amount.toFixed(2) : money(price, hc); };
+        var half = { amount: round2(hp.amount / 2), currency: hp.currency };
+        for (var h = 0; h < heroFull.length; h++) heroFull[h].textContent = heroText(hp);
+        for (var f = 0; f < heroFirst.length; f++) heroFirst[f].textContent = heroText(half);
+        // Only claim 50% while the live ladder is open and at its 50% tier for this region;
+        // if the endpoint is unreachable the date check above is all there is.
+        if (launchOnly.length && Date.now() < new Date(LAUNCH_END).getTime()) {
+          fetchWithTimeout(ladderFixtureUrl() || LADDER_URL, LADDER_TIMEOUT_MS)
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (st) {
+              var l = st && st.ladders && st.ladders[hc === "ZA" ? "ZA" : "WORLD"];
+              if (!st || st.open !== true || !l || l.percentOff !== 50) setLaunch(false);
+            })
+            .catch(function () { /* keep the date-checked default */ });
+        }
+      }
+      if (!pricePage) return;
 
       var entries = Object.keys(regions).map(function (code) {
         return { code: code, name: countryName(code) };

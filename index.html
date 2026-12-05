@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automatically Mute Profanity in Movies &amp; TV | Family Filter TV</title>
-<meta name="description" content="Family Filter TV automatically mutes profanity in movies and TV shows while the picture keeps playing. For Android TV and Google TV. 14 days free.">
+<title>Mutes Swearing on Your TV Automatically | Family Filter TV</title>
+<meta name="description" content="Family Filter TV mutes swearing on your Android TV or Google TV automatically. Only the word drops; the picture keeps playing. 14 days free.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#0B0C0F">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -12,16 +12,18 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:url" content="https://familyfiltertv.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Automatically Mute Profanity in Movies &amp; TV Shows | Family Filter TV">
-<meta property="og:description" content="Enjoy your favourite entertainment with fewer unwanted words. Family Filter TV automatically mutes profanity during supported playback on Android TV and Google TV.">
+<meta property="og:title" content="Mutes Swearing on Your TV Automatically | Family Filter TV">
+<meta property="og:description" content="Only the word drops. The picture keeps playing. Family Filter TV mutes swearing automatically during supported playback on Android TV and Google TV.">
 <meta property="og:image" content="https://familyfiltertv.com/assets/feature-graphic.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://familyfiltertv.com/">
 <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="hit.js" defer></script>
+<script src="play-ref.js" defer></script>
 <script src="consent.js" defer></script>
 <script src="signup.js" defer></script>
+<script src="price.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -222,13 +224,9 @@
       Family Filter TV
     </a>
     <nav class="site-nav" aria-label="Pages">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="titles/">Titles</a>
-      <a href="download.html">Download</a>
-      <a href="setup.html">Get set up</a>
+      <a href="which-tvs.html">Will it work on my TV?</a>
+      <a href="how-it-works.html">How it works</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
     </nav>
     <a class="btn btn-sm head-cta" href="https://play.google.com/store/apps/details?id=com.familyfiltertv.app" data-cta="header">Get the app</a>
   </div>
@@ -237,27 +235,19 @@
 <main class="wrap wide">
   <div class="hero split">
     <div class="hero-copy">
-      <h1>Automatically Mute Profanity in Movies &amp; TV Shows</h1>
-      <p class="lead">Enjoy your favourite entertainment with fewer unwanted words. Family Filter TV
-      automatically detects and mutes profanity during supported playback.</p>
-      <p>Today that means Android TV, Google TV and Android TV boxes: it works with Stremio, follows along
-      with Netflix and other apps, and you set how strict it is from your phone.</p>
+      <h1>Mutes swearing on your TV automatically</h1>
+      <p class="lead">Only the word drops. The picture keeps playing.</p>
       <div class="actions">
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.familyfiltertv.app" data-cta="trial_hero">Try Free for 14 Days</a>
         <a class="btn-quiet" href="#video">Watch How It Works</a>
       </div>
-      <p class="cta-note">14 days free, then choose a 30-day or 1-year plan; current prices are shown in Google Play. No Play Store on your TV?
-      <a href="download.html">Install it directly</a>. Or <a href="setup.html#quick-start">set up in 5 minutes</a>.</p>
-      <div class="works-on">
-        <p class="works-on-label" id="works-on-label">Works on</p>
-        <ul aria-labelledby="works-on-label">
-          <li>Android TV</li>
-          <li>Google TV</li>
-          <li>Android TV boxes</li>
-          <li>Android phones</li>
-        </ul>
-        <p class="works-on-link"><a href="which-tvs.html">Will it work on my TV?</a></p>
-      </div>
+      <!-- PRICE: confirm live Play price before deploy (#109). Default is the US price; price.js swaps in the visitor's country from data/prices.json (generated 17 Sep). -->
+      <!-- Launch offer (#109): 50% off the first year until 31 Dec 2026 21:59 UTC (INTRO offer confirmed on the paywall, FamilyFilterTV#811). price.js hides the data-launch-only lines after the deadline or if launchLadderState says closed, and shows the plain data-launch-off line instead. Defaults here are the US prices. -->
+      <p class="price-line" data-price-confirm="pending" data-launch-only>14 days free, then <span data-hero-first>US$7.50</span> for your first year (<span data-hero-full>US$14.99</span> a year after that). Cancel any time in Google Play.</p>
+      <p class="price-line" data-launch-off hidden>14 days free, then <span data-hero-full>US$14.99</span> a year, cancel any time in Google Play.</p>
+      <p class="deadline-line" data-launch-only>50% off your first year until 31 December.</p>
+      <p class="cta-note">Sign in with Google in one tap. Google Play asks for a card at the start of the free days. No Play Store on your TV?
+      <a href="download.html">Install it directly</a>. Or <a href="setup.html#quick-start">set up in 5 minutes</a>. New to this? Read <a href="mute-swearing-android-tv-google-tv.html">how to mute swearing on Google TV and Android TV</a>.</p>
     </div>
     <figure class="hero-media">
     <video id="hero-loop" class="demo-video" width="1280" height="720" autoplay muted loop playsinline
@@ -267,6 +257,21 @@
     </video>
     <figcaption>Film: &ldquo;Tears of Steel&rdquo; &copy; Blender Foundation | mango.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. One word is muted, with the filter on Strict. The picture keeps playing and the sound comes straight back.</figcaption>
     </figure>
+  </div>
+
+  <div class="hero-more">
+    <p>Today that means Android TV, Google TV and Android TV boxes: it works with Stremio, follows along
+    with Netflix and other apps, and you set how strict it is from your phone.</p>
+    <div class="works-on">
+      <p class="works-on-label" id="works-on-label">Works on</p>
+      <ul aria-labelledby="works-on-label">
+        <li>Android TV</li>
+        <li>Google TV</li>
+        <li>Android TV boxes</li>
+        <li>Android phones</li>
+      </ul>
+      <p class="works-on-link"><a href="which-tvs.html">Will it work on my TV?</a></p>
+    </div>
   </div>
 
   <div class="meter">
@@ -348,10 +353,9 @@
         <li><a href="google-tv-profanity-filter.html"><strong>Profanity filter for Google TV</strong></a> — Google TV sets, sticks and boxes work the same as Android TV.</li>
         <li><a href="windows-profanity-filter.html"><strong>Profanity filter for a Windows PC</strong></a> — the early-beta companion, and its limits.</li>
         <li><a href="mute-swearing-on-netflix.html"><strong>How to mute swearing on Netflix</strong></a> — the steps for Android TV and Google TV, and what to expect.</li>
-        <li><a href="vidangel-clearplay-alternative.html"><strong>VidAngel and ClearPlay alternative</strong></a> — a fair comparison for Stremio and Android TV households.</li>
-        <li><a href="vidangel-clearplay-alternative.html#other-comparisons"><strong>Comparisons</strong></a> — TVGuardian, CleanCut, Enjoy Movies Your Way and browser extensions, side by side.</li>
-        <li><a href="movie-filtering-services-compared.html"><strong>Movie filtering services compared</strong></a> — Family Filter TV, VidAngel, ClearPlay, Enjoy Movies Your Way and TVGuardian on price, devices and what they filter.</li>
-        <li><a href="does-netflix-have-a-profanity-filter.html"><strong>Does Netflix have a profanity filter?</strong></a> — what Netflix's own controls do, and your options.</li>
+        <li><a href="stremio-android-tv-household.html"><strong>Family Filter TV for Stremio and Android TV</strong></a> — What Family Filter TV does and does not do for a Stremio and Android TV household.</li>
+        <li><a href="movie-filtering-services-compared.html"><strong>Choosing a movie filtering service</strong></a> — What to check before choosing a movie filtering service, with the answers for Family Filter TV.</li>
+        <li><a href="does-netflix-have-a-profanity-filter.html"><strong>Muting swearing on Netflix on Android TV and Google TV</strong></a> — Where to find Netflix's own controls, and how Family Filter TV mutes swearing while Netflix plays on an Android TV or Google TV.</li>
         <li><a href="swearing-in-movies.html"><strong>Swearing in movies</strong></a> — the history, the records, and how much is typical in 1,600 films we counted.</li>
         <li><a href="how-many-swear-words-are-there.html"><strong>How many swear words are there?</strong></a> — no official count, three real word lists compared, and the few words that do most of the work in films.</li>
         <li><a href="parental-controls-vs-profanity-filter.html"><strong>Parental controls vs a profanity filter</strong></a> — what each one does and does not do.</li>
@@ -632,13 +636,15 @@
       <a href="https://www.tiktok.com/@familyfiltertvapp" rel="me noopener">TikTok</a>
       <a href="titles/">Titles</a>
       <a href="guides.html">Guides</a>
+      <a href="mute-swearing-android-tv-google-tv.html">Mute swearing on Android TV</a>
+      <a href="faq.html">FAQ</a>
       <a href="download.html">Download</a>
       <a href="setup.html">Get set up</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </nav>
-    <p class="fine">An independent app. Not affiliated with, or endorsed by, Stremio, Netflix or Google.</p>
+    <p class="fine">An independent app. Not affiliated with, or endorsed by, Stremio, Netflix, Google, Samsung, LG or any other company or streaming service named on this site. Product names belong to their owners.</p>
   </div>
 </footer>
 <script>

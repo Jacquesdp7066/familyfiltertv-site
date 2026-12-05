@@ -20,6 +20,7 @@
 <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="hit.js" defer></script>
+<script src="play-ref.js" defer></script>
 <script src="consent.js" defer></script>
 <script type="application/ld+json">
 {
@@ -50,13 +51,9 @@
       Family Filter TV
     </a>
     <nav class="site-nav" aria-label="Pages">
-      <a href="index.html">Home</a>
-      <a href="titles/">Titles</a>
-      <a href="download.html">Download</a>
-      <a href="setup.html">Get set up</a>
+      <a href="which-tvs.html">Will it work on my TV?</a>
+      <a href="how-it-works.html">How it works</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html" aria-current="page">Privacy</a>
-      <a href="terms.html">Terms</a>
     </nav>
     <a class="btn btn-sm head-cta" href="https://play.google.com/store/apps/details?id=com.familyfiltertv.app" data-cta="header">Get the app</a>
   </div>
@@ -64,7 +61,7 @@
 
 <main class="wrap">
   <h1 class="page-title">Privacy policy</h1>
-  <p class="muted">Last updated: 12 November 2026</p>
+  <p class="muted">Last updated: 5 December 2026</p>
 
   <p>This policy covers the Family Filter TV Android app (TV and phone). It explains what an account
   involves, what we store, how payment works, and what the third-party services the app relies on
@@ -112,6 +109,15 @@
   purchase token or Apple purchase receipt and your Firebase user id, so it can tell us whether your
   subscription is active — it does not receive your card details, and neither do we. No card, bank, or payment-card information
   ever reaches Family Filter TV's own servers.</p>
+  <p>If you buy a launch-offer plan on Android, the app also sends the Google Play purchase token to our own
+  server (it is not sent for other plans). Our server asks Google Play to confirm the purchase is real and counts it against
+  the limited number of launch-offer places. We keep one record per purchase: a one-way code made
+  from the token, your user id, the offer, the country the purchase was made in, the Google Play
+  order id and the time. It holds no card details. We do this only to confirm the purchase and to count the
+  limited offer places; the only other party involved is Google Play, which we ask to confirm the purchase. We do not delete
+  these records on a timer. If you delete your account, your user id is removed from the record, but the rest (the one-way code, the offer, the
+  country, the Google Play order id and the time) stays until you ask us to delete it: email
+  <a href="mailto:support@myencore.co.za">support@myencore.co.za</a> from the address on the account (see "How long we keep your data, and deleting your account").</p>
 
   <h2>Network requests during playback</h2>
   <p>Besides our own account and billing systems, Family Filter TV may contact third-party Stremio
@@ -172,7 +178,7 @@
     <li><strong>Unsubscribe:</strong> every email will have an unsubscribe link, or you can reply to
     ask to be removed.</li>
     <li><strong>Deletion:</strong> email
-    <a href="mailto:jacquesjdupreez@gmail.com">jacquesjdupreez@gmail.com</a> from the address you
+    <a href="mailto:support@myencore.co.za">support@myencore.co.za</a> from the address you
     signed up with and we will delete it.</li>
   </ul>
 
@@ -240,8 +246,15 @@
     counting after 90 days. They are removed when you delete your account. The one exception is the
     plain timing number in the shared subtitle table, which stays because it cannot be traced to you.</li>
     <li><strong>Wi-Fi TV muting.</strong> The phone looks for your Samsung or LG TV on your home
-    network (iOS asks for Local Network access). We store only the TV's brand and model and counts of
-    how well muting worked.</li>
+    network (iOS asks for Local Network access). When you mute a Samsung or LG TV this way, the
+    phone also uploads a small diagnostics record to your household account: the TV's brand and
+    model (never its address or the name you gave it), how it is controlled, how many mutes were sent,
+    confirmed and failed, how long a mute typically takes, how many times the connection dropped,
+    the result of "Test my TV" if you run it, the app version and the times of the session. It holds
+    no titles, no audio and no words. We use it to see whether muting works on a given TV and to
+    improve it. There is one record per household, replaced after each session, and we keep it as
+    long as your account exists. It is removed when you delete your account, or on request (see
+    "How long we keep your data, and deleting your account").</li>
   </ul>
 
   <h2 id="support-reports">Support reports (optional)</h2>
@@ -270,7 +283,7 @@
     as administrator. Reports cannot be read from the app or the website. Every lookup is written to a
     log (who, when and which code, not the report itself).</li>
     <li><strong>How long we keep it:</strong> a report is deleted within 35 days of being sent. To
-    have it deleted sooner, email <a href="mailto:jacquesjdupreez@gmail.com">jacquesjdupreez@gmail.com</a>
+    have it deleted sooner, email <a href="mailto:support@myencore.co.za">support@myencore.co.za</a>
     with the code. A report is also deleted if you delete your account. It is stored in
     <strong>europe-west1</strong>, like the rest of your data.</li>
     <li><strong>About children.</strong> A report describes the account and the devices, not the
@@ -320,7 +333,7 @@
   <p>We keep your account and device records for as long as your account exists, and your
   subscription snapshot for as long as needed to support billing queries. To delete your account and
   the data we hold about it, email
-  <a href="mailto:jacquesjdupreez@gmail.com">jacquesjdupreez@gmail.com</a> from the address on the
+  <a href="mailto:support@myencore.co.za">support@myencore.co.za</a> from the address on the
   account. In the Android app you can also delete your account yourself: open the
   Account tab and tap Delete account. The steps, what is deleted and what is kept are on the
   <a href="delete-account.html">account deletion page</a>. Cancelling your subscription in Google Play or your Apple Account settings stops
@@ -345,10 +358,10 @@
   of Personal Information Act (POPIA) in mind. We collect only what's needed to run your account,
   activate your devices, and confirm your subscription (see "What we store" above). You can ask us at
   any time what we hold about you, ask us to correct it, or ask us to delete your account — email
-  <a href="mailto:jacquesjdupreez@gmail.com">jacquesjdupreez@gmail.com</a>.</p>
-  <p><strong>Responsible party:</strong> Jacques du Preez, South Africa.</p>
-  <p><strong>Information Officer:</strong> Jacques du Preez,
-  <a href="mailto:jacquesjdupreez@gmail.com">jacquesjdupreez@gmail.com</a>.</p>
+  <a href="mailto:support@myencore.co.za">support@myencore.co.za</a>.</p>
+  <p><strong>Responsible party:</strong> MYENCORE CC, South Africa.</p>
+  <p><strong>Information Officer:</strong> the Information Officer of MYENCORE CC,
+  <a href="mailto:support@myencore.co.za">support@myencore.co.za</a>.</p>
   <p>If you think we have handled your personal information wrongly and we have not put it right, you
   can complain to the Information Regulator (South Africa):
   <a href="https://inforegulator.org.za/">inforegulator.org.za</a>,
@@ -366,27 +379,29 @@
 
   <h2>Contact</h2>
   <p>Questions about this policy, or to delete your account:
-  <a href="mailto:jacquesjdupreez@gmail.com">jacquesjdupreez@gmail.com</a><br>
-  Jacques du Preez, South Africa.</p>
+  <a href="mailto:support@myencore.co.za">support@myencore.co.za</a><br>
+  MYENCORE CC, South Africa.</p>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>Family Filter TV is made by Jacques du Preez in South Africa.</p>
-    <p><a href="mailto:jacquesjdupreez@gmail.com">jacquesjdupreez@gmail.com</a></p>
+    <p>Family Filter TV is made by MYENCORE CC in South Africa.</p>
+    <p><a href="mailto:support@myencore.co.za">support@myencore.co.za</a></p>
     <nav class="foot-nav" aria-label="Footer">
       <a href="https://www.youtube.com/@FamilyFilterTV" rel="me noopener">YouTube</a>
       <a href="https://www.instagram.com/familyfiltertv/" rel="me noopener">Instagram</a>
       <a href="https://www.tiktok.com/@familyfiltertvapp" rel="me noopener">TikTok</a>
       <a href="titles/">Titles</a>
       <a href="guides.html">Guides</a>
+      <a href="mute-swearing-android-tv-google-tv.html">Mute swearing on Android TV</a>
+      <a href="faq.html">FAQ</a>
       <a href="download.html">Download</a>
       <a href="setup.html">Get set up</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </nav>
-    <p class="fine">An independent app. Not affiliated with, or endorsed by, Stremio, Google or Apple.</p>
+    <p class="fine">An independent app. Not affiliated with, or endorsed by, Stremio, Netflix, Google, Samsung, LG or any other company or streaming service named on this site. Product names belong to their owners.</p>
   </div>
 </footer>
 </body>
