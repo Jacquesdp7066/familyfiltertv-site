@@ -55,7 +55,7 @@
 
   <div id="page" hidden>
     <div class="notice" id="demo-note" hidden>Example numbers, not real data.</div>
-    <div class="notice" id="trunc-note" hidden>You have so many sign-ups and payments that these totals may be slightly out of date. Jacques can give you the exact figures.</div>
+    <div class="notice" id="trunc-note" hidden>You have so many sign-ups and payments that these totals may be slightly out of date. MyEncore Support can give you the exact figures.</div>
 
     <section aria-label="Your link">
       <div class="stats">
@@ -82,12 +82,12 @@
     <p class="muted" id="updated"></p>
   </div>
 
-  <p class="muted" style="margin-top:32px">Questions? WhatsApp Jacques on <a href="https://wa.me/27615428842" rel="noopener">061 542 8842</a>. This page shows counts and money only, never who signed up. Keep your link private: anyone who has it can see these numbers.</p>
+  <p class="muted" style="margin-top:32px">Questions? Email MyEncore Support at <a href="mailto:support@myencore.co.za">support@myencore.co.za</a>. This page shows counts and money only, never who signed up. Keep your link private: anyone who has it can see these numbers.</p>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>Family Filter TV is made by Jacques du Preez in South Africa.</p>
+    <p>Family Filter TV is made by MYENCORE CC in South Africa.</p>
     <nav class="foot-nav" aria-label="Footer">
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
@@ -234,7 +234,7 @@
     referrerPolicy: 'no-referrer',
     cache: 'no-store'
   }).then(function (r) {
-    if (r.status === 404) { fail('This link is not working. It may have been replaced. Ask Jacques for a new one.'); return null; }
+    if (r.status === 404) { fail('This link is not working. It may have been replaced. Ask MyEncore Support for a new one.'); return null; }
     if (r.status === 429) { fail('Too many tries. Wait a minute and refresh.'); return null; }
     if (!r.ok) { fail('Something went wrong on our side. Try again in a few minutes.'); return null; }
     return r.json();
