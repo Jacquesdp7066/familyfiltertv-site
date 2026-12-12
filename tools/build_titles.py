@@ -136,7 +136,7 @@ def footer(depth):
     up = "../" * depth
     return f'''<footer class="site-foot">
   <div class="wrap">
-    <p>Family Filter TV is made by MYENCORE CC in South Africa.</p>
+    <p>Family Filter TV is made by MyEncore (Pty) Ltd in South Africa.</p>
     <p><a href="mailto:support@myencore.co.za">support@myencore.co.za</a></p>
     <nav class="foot-nav" aria-label="Footer">
 {foot_nav(depth)}
