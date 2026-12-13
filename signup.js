@@ -71,7 +71,7 @@
       }).catch(function () {
         button.disabled = false;
         email.readOnly = false;
-        say("Sorry, that did not go through. Please try again in a minute, or email jacquesjdupreez@gmail.com and we will add you.", true);
+        say("Sorry, that did not go through. Please try again in a minute, or email support@myencore.co.za and we will add you.", true);
       });
     });
   }
