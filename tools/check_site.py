@@ -236,6 +236,10 @@ def main():
                 lost = {x for x in lost if x not in args.allow_lost}
                 if lost:
                     fails.append(f"{rel}: lost JSON-LD types {sorted(lost)}")
+        if (not rel.startswith(("docs/", "tools/"))
+                and "play.google.com/store/apps/details?id=com.familyfiltertv.app" in text
+                and not re.search(r'<script\b[^>]*\ssrc="[^"]*play-ref\.js"[^>]*>', text)):
+            fails.append(f"{rel}: has a Google Play link but does not load play-ref.js (no UTM referrer)")
 
     urls = [e.text.strip() for e in ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot().iter()
             if e.tag.endswith("}loc") and e.text]
