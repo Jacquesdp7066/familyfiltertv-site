@@ -1,10 +1,10 @@
 name: IndexNow
 
-# After a push to main, wait for GitHub Pages to publish, then tell
-# IndexNow search engines about every URL in sitemap.xml.
+# Manual only (Jacques, 23 Dec 2026: no GitHub Actions minutes). The site is published to
+# Cloudflare Pages by direct upload from our own computers with `fftv-site-publish`, which also
+# runs IndexNow locally for the changed URLs. This workflow stays only as a manual fallback.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,7 +18,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Wait for GitHub Pages to publish
-        run: sleep 180
       - name: Submit URLs to IndexNow
         run: python3 tools/indexnow.py
