@@ -85,14 +85,11 @@ def nav(active, depth):
     def item(href, label, key):
         current = ' aria-current="page"' if key == active else ""
         return f'      <a href="{up}{href}"{current}>{label}</a>'
+    # The 3-door header from #109/#110, the same as every hand-written page.
     links = [
-        item("index.html", "Home", "home"),
-        item("titles/", "Titles", "titles"),
-        item("download.html", "Download", "download"),
-        item("setup.html", "Get set up", "setup"),
+        item("which-tvs.html", "Will it work on my TV?", "which-tvs"),
+        item("how-it-works.html", "How it works", "how-it-works"),
         item("support.html", "Support", "support"),
-        item("privacy.html", "Privacy", "privacy"),
-        item("terms.html", "Terms", "terms"),
     ]
     return "\n".join(links)
 
@@ -141,7 +138,7 @@ def footer(depth):
     <nav class="foot-nav" aria-label="Footer">
 {foot_nav(depth)}
     </nav>
-    <p class="fine">An independent app. Not affiliated with, or endorsed by, Stremio or Google.</p>
+    <p class="fine">An independent app. Not affiliated with, or endorsed by, Stremio, Netflix, Google, Samsung, LG or any other company or streaming service named on this site. Product names belong to their owners.</p>
   </div>
 </footer>'''
 
@@ -1269,7 +1266,6 @@ def title_page_html(t, by_id, category_labels, benchmark=None, related_map=None)
 <link rel="stylesheet" href="../../style.css">
 <script src="../../hit.js" defer></script>
 <script src="../../consent.js" defer></script>
-<script src="../../play-ref.js" defer></script>
 <link rel="stylesheet" href="../film.css">
 <script type="application/ld+json">
 {jsonld(jsonld_work)}
@@ -1283,6 +1279,7 @@ def title_page_html(t, by_id, category_labels, benchmark=None, related_map=None)
 <script type="application/ld+json">
 {jsonld(faq_jsonld(faq))}
 </script>
+<script src="../../play-ref.js" defer></script>
 </head>
 <body>
 {header("titles", 2)}
@@ -1407,13 +1404,13 @@ def methodology_page_html(titles, category_labels):
 <link rel="stylesheet" href="../../style.css">
 <script src="../../hit.js" defer></script>
 <script src="../../consent.js" defer></script>
-<script src="../../play-ref.js" defer></script>
 <script type="application/ld+json">
 {jsonld(jsonld_page)}
 </script>
 <script type="application/ld+json">
 {jsonld(jsonld_breadcrumb)}
 </script>
+<script src="../../play-ref.js" defer></script>
 </head>
 <body>
 {header("titles", 2)}
@@ -1589,11 +1586,11 @@ def index_page_html(titles, category_labels):
 <link rel="stylesheet" href="../style.css">
 <script src="../hit.js" defer></script>
 <script src="../consent.js" defer></script>
-<script src="../play-ref.js" defer></script>
 <link rel="stylesheet" href="film.css">
 <script type="application/ld+json">
 {jsonld(jsonld_breadcrumb)}
 </script>
+<script src="../play-ref.js" defer></script>
 </head>
 <body>
 {header("titles", 1)}
