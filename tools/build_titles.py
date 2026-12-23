@@ -109,6 +109,8 @@ def foot_nav(depth):
         f'      <a href="{up}support.html">Support</a>',
         f'      <a href="{up}privacy.html">Privacy</a>',
         f'      <a href="{up}terms.html">Terms</a>',
+        f'      <a href="{up}pricing.html">Pricing</a>',
+        f'      <a href="{up}refunds.html">Refunds</a>',
     ]
     return "\n".join(links)
 
