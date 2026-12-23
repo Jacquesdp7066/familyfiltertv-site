@@ -798,5 +798,33 @@ class RelatedFilmsTest(unittest.TestCase):
         self.assertEqual(bt.related_section(a, {"tt1": a}, "../", []), "")
 
 
+class RebuildMatchesLivePagesTest(unittest.TestCase):
+    """#114: a rebuild on main must not undo hand fixes made to the live pages (#110)."""
+
+    def read(self, *parts):
+        with open(os.path.join(bt.ROOT, "titles", *parts)) as f:
+            return f.read()
+
+    def test_a_rebuild_from_the_committed_data_changes_no_page(self):
+        with open(bt.DATA_PATH) as f:
+            data = json.load(f)
+        titles, labels = data["titles"], data["categoryLabels"]
+        by_id = {t["videoId"]: t for t in titles}
+        related = bt.related_ids(titles)
+        for t in titles:
+            with self.subTest(slug=t["slug"]):
+                html_ = bt.title_page_html(t, by_id, labels, data.get("benchmark"), related)
+                self.assertEqual(html_, self.read(t["slug"], "index.html"))
+        self.assertEqual(bt.index_page_html(titles, labels), self.read("index.html"))
+        self.assertEqual(bt.methodology_page_html(titles, labels), self.read(bt.METHODOLOGY_SLUG, "index.html"))
+
+    def test_the_header_is_the_three_door_header_of_the_hand_written_pages(self):
+        with open(os.path.join(bt.ROOT, "index.html")) as f:
+            home = f.read()
+        nav_ = re.search(r'<nav class="site-nav"[^>]*>\n(.*?)\n    </nav>', home, re.S).group(1)
+        self.assertEqual(bt.nav("titles", 0), nav_)
+        self.assertIn(re.search(r'<p class="fine">An independent app\..*?</p>', home).group(0), bt.footer(0))
+
+
 if __name__ == "__main__":
     unittest.main()
