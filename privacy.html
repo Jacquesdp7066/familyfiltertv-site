@@ -220,7 +220,8 @@
   <p>Follow mode lets Family Filter TV mute swearing while you watch in another app on your Android
   TV. It uses the same notification-listener access described above, which you grant yourself, and
   reads, from the TV's media session, which apps are playing, their playback position and state
-  (playing, paused), and the title, id and length, only to check that the same show is still on.
+  (playing, paused), and the title, id and length, to check that the same show is still on and,
+  with Auto on, to find the subtitles.
   Nothing it reads is stored by us beyond the data listed below, and it never reads notification
   text.</p>
   <ul>
@@ -238,10 +239,11 @@
     off, your TV stops sending and what it sent is deleted. It is also deleted with your account.</li>
     <li><strong>Microphone (phone only).</strong> When the TV or computer cannot tell where you are
     in a film, your phone finds the place by listening. Once you have allowed the microphone, the
-    phone starts listening by itself when you follow a title, and keeps listening while the Follow
+    phone starts listening by itself when you follow a title or when Auto finds one, and keeps listening while the Follow
     screen is open so it can correct itself after a pause or a skip. It only listens while you
     are following something that is playing. When you mute a Samsung or LG TV over Wi-Fi, it keeps
-    listening with the phone's screen off until you press Stop. The phone shows a notification while it
+    listening when the phone's screen is off or when you use another app, until you press Stop or the
+    connection to the TV ends. The phone shows a notification while it
     does this, unless you have switched the app's notifications off. The sound is turned
     into words on the phone itself and compared there with the subtitles. No audio and no words are
     stored or sent anywhere. The speech model is downloaded once from its publisher and runs
